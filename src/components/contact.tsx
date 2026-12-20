@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { submitLead, teamSizes, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { Reveal } from "./reveal";
@@ -95,16 +95,21 @@ export function Contact() {
                     </Field>
                   </div>
                   <Field id="teamSize" label="Team size" error={err("teamSize")}>
-                    <select id="contact-teamSize" value={values.teamSize} onChange={set("teamSize")} onBlur={blur("teamSize")} aria-invalid={!!err("teamSize")} aria-describedby={err("teamSize") ? "contact-teamSize-error" : undefined} className={`${inputCls} ${border("teamSize")}`}>
-                      <option value="" disabled>
-                        Select…
-                      </option>
-                      {teamSizes.map((s) => (
-                        <option key={s} value={s}>
-                          {s} people
+                    <div className="relative">
+                      <select id="contact-teamSize" value={values.teamSize} onChange={set("teamSize")} onBlur={blur("teamSize")} aria-invalid={!!err("teamSize")} aria-describedby={err("teamSize") ? "contact-teamSize-error" : undefined} className={`${inputCls} ${border("teamSize")} cursor-pointer appearance-none pr-10`}>
+                        <option value="" disabled>
+                          Select…
                         </option>
-                      ))}
-                    </select>
+                        {teamSizes.map((s) => (
+                          <option key={s} value={s}>
+                            {s} people
+                          </option>
+                        ))}
+                      </select>
+                      <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400 dark:text-slate-500">
+                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
                   </Field>
                   <Field id="message" label="What are you hoping to improve?" error={err("message")}>
                     <textarea id="contact-message" rows={4} value={values.message} onChange={set("message")} onBlur={blur("message")} aria-invalid={!!err("message")} aria-describedby={err("message") ? "contact-message-error" : undefined} className={`${inputCls} ${border("message")} resize-y`} placeholder="Our sprint planning takes half a day…" />
