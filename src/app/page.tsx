@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/back-to-top";
 import { Contact } from "@/components/contact";
 import { Faq } from "@/components/faq";
 import { Features, HowItWorks } from "@/components/features";
@@ -21,6 +22,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
