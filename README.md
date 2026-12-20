@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tasklume — SaaS Landing Page
 
-## Getting Started
+A responsive, animated marketing site for a fictional team-planning SaaS. Built to show production-quality landing-page work: clean component architecture, accessible UI, dark mode and a validated lead form backed by an API route.
 
-First, run the development server:
+**Live demo:** _coming soon (Vercel)_
+
+> Tasklume is a fictional brand created for this portfolio project. Company names and testimonials are placeholders.
+
+## Features
+
+- **Hero with product mock-up**: staggered entrance animations (Framer Motion)
+- **Pricing with monthly / yearly toggle**: animated price change, “most popular” plan highlighted
+- **FAQ accordion**: keyboard accessible, `aria-expanded` / `aria-controls`
+- **Contact form**: live validation on blur and change, shared validation on client and server (`/api/contact`), loading, error and success states, focus moves to the first invalid field
+- **Dark / light / system theme**: no flash on load (`next-themes`)
+- **Responsive from 320 px up**: animated mobile menu that closes on Escape or on resize to desktop
+- **Scroll-reveal animations**: switch off automatically for users with `prefers-reduced-motion`
+- **SEO basics**: metadata, Open Graph, semantic sections and landmarks
+
+## Tech stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Animation | Framer Motion |
+| Icons | lucide-react |
+| Theme | next-themes |
+
+## Screenshots
+
+| Light | Dark | Mobile |
+|---|---|---|
+| ![Light theme](docs/light.png) | ![Dark theme](docs/dark.png) | ![Mobile](docs/mobile.png) |
+
+![Pricing section, dark theme](docs/pricing.png)
+
+## Getting started
+
+Requirements: Node.js 20.9+ and pnpm (or npm).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm build
+pnpm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/
+    layout.tsx          # fonts, metadata, theme provider
+    page.tsx            # assembles the sections
+    api/contact/route.ts# server-side validation of the lead form
+  components/           # header, hero, features, pricing, faq, contact, footer…
+  data/content.ts       # all copy and pricing data in one place
+  lib/contact.ts        # validation shared by client and server
+```
 
-To learn more about Next.js, take a look at the following resources:
+All text and prices live in `src/data/content.ts`, so you can rebrand the page without touching components.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repository on [Vercel](https://vercel.com/new); no environment variables are needed.
