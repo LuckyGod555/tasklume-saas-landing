@@ -21,3 +21,13 @@ export function validateContact(input: Partial<ContactInput>): ContactErrors {
 
   return errors;
 }
+
+/**
+ * Sends a lead. The demo is a static site (GitHub Pages has no server), so it only
+ * simulates the request. In a real project this would POST to an API route or a
+ * service such as Resend, Formspree or a CRM, validating the payload there again.
+ */
+export async function submitLead(input: ContactInput): Promise<void> {
+  if (Object.keys(validateContact(input)).length > 0) throw new Error("Invalid lead");
+  await new Promise((r) => setTimeout(r, 700)); // visible loading state in the demo
+}

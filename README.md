@@ -1,8 +1,8 @@
 # Tasklume — SaaS Landing Page
 
-A responsive, animated marketing site for a fictional team-planning SaaS. Built to show production-quality landing-page work: clean component architecture, accessible UI, dark mode and a validated lead form backed by an API route.
+A responsive, animated marketing site for a fictional team-planning SaaS. Built to show production-quality landing-page work: clean component architecture, accessible UI, dark mode and a validated lead form.
 
-**Live demo:** _coming soon (Vercel)_
+**Live demo:** https://luckygod555.github.io/tasklume-saas-landing/
 
 > Tasklume is a fictional brand created for this portfolio project. Company names and testimonials are placeholders.
 
@@ -11,7 +11,7 @@ A responsive, animated marketing site for a fictional team-planning SaaS. Built 
 - **Hero with product mock-up**: staggered entrance animations (Framer Motion)
 - **Pricing with monthly / yearly toggle**: animated price change, “most popular” plan highlighted
 - **FAQ accordion**: keyboard accessible, `aria-expanded` / `aria-controls`
-- **Contact form**: live validation on blur and change, shared validation on client and server (`/api/contact`), loading, error and success states, focus moves to the first invalid field
+- **Contact form**: live validation on blur and change, validation in one module (`src/lib/contact.ts`) that a real API would reuse, loading, error and success states, focus moves to the first invalid field
 - **Dark / light / system theme**: no flash on load (`next-themes`)
 - **Responsive from 320 px up**: animated mobile menu that closes on Escape or on resize to desktop
 - **Scroll-reveal animations**: switch off automatically for users with `prefers-reduced-motion`
@@ -59,14 +59,13 @@ src/
   app/
     layout.tsx          # fonts, metadata, theme provider
     page.tsx            # assembles the sections
-    api/contact/route.ts# server-side validation of the lead form
   components/           # header, hero, features, pricing, faq, contact, footer…
   data/content.ts       # all copy and pricing data in one place
-  lib/contact.ts        # validation shared by client and server
+  lib/contact.ts        # lead validation and the (simulated) submit
 ```
 
 All text and prices live in `src/data/content.ts`, so you can rebrand the page without touching components.
 
 ## Deploy
 
-Import the repository on [Vercel](https://vercel.com/new); no environment variables are needed.
+The site is exported as static files and published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The demo has no server, so the form only simulates sending; in a real project `submitLead` would post to an API route or a service such as Resend. The same code also deploys to Vercel with no changes: the Pages settings switch on only when `GITHUB_PAGES=true`.

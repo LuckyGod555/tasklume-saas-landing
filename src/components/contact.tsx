@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { teamSizes, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
+import { submitLead, teamSizes, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { Reveal } from "./reveal";
 
 const empty: ContactInput = { name: "", email: "", teamSize: "", message: "" };
@@ -39,16 +39,7 @@ export function Contact() {
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        if (data.errors) setErrors(data.errors);
-        throw new Error("Request failed");
-      }
+      await submitLead(values);
       setStatus("success");
       setValues(empty);
       setTouched({});
