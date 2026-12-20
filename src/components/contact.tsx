@@ -64,18 +64,18 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid overflow-hidden rounded-3xl bg-slate-900 text-white lg:grid-cols-2 dark:bg-gradient-to-br dark:from-brand-900 dark:to-brand-950 dark:ring-1 dark:ring-brand-900">
+        <div className="grid overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-violet-700 text-white shadow-xl shadow-brand-600/20 ring-1 ring-slate-200 lg:grid-cols-2 dark:shadow-none dark:from-brand-900 dark:to-brand-950 dark:ring-1 dark:ring-brand-900">
           <Reveal className="relative p-8 sm:p-12">
-            <div aria-hidden className="absolute -top-24 -left-24 size-72 rounded-full bg-brand-600/40 blur-3xl" />
+            <div aria-hidden className="absolute -top-24 -left-24 size-72 rounded-full bg-fuchsia-400/40 blur-3xl dark:bg-brand-600/40" />
             <div className="relative">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Ready to plan your next sprint?</h2>
-              <p className="mt-4 text-lg text-slate-300">
+              <p className="mt-4 text-lg text-brand-100 dark:text-slate-300">
                 Tell us about your team and we&apos;ll set up a workspace with your GitHub and calendar already connected.
               </p>
-              <ul className="mt-8 space-y-3 text-slate-300">
+              <ul className="mt-8 space-y-3 text-brand-100 dark:text-slate-300">
                 {["Personal onboarding call", "Import from Jira, Linear or Trello", "Reply within one business day"].map((t) => (
                   <li key={t} className="flex items-center gap-3">
-                    <CheckCircle2 className="size-5 text-brand-400" /> {t}
+                    <CheckCircle2 className="size-5 text-white dark:text-brand-400" /> {t}
                   </li>
                 ))}
               </ul>
