@@ -23,7 +23,7 @@ export function validateContact(input: Partial<ContactInput>): ContactErrors {
 }
 
 /**
- * Sends a lead. The demo is a static site (GitHub Pages has no server), so it only
+ * Sends a lead. The demo has no backend, so it only
  * simulates the request. In a real project this would POST to an API route or a
  * service such as Resend, Formspree or a CRM, validating the payload there again.
  */

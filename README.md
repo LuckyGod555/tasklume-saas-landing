@@ -2,7 +2,7 @@
 
 A responsive, animated marketing site for a fictional team-planning SaaS. Built to show production-quality landing-page work: clean component architecture, accessible UI, dark mode and a validated lead form.
 
-**Live demo:** https://luckygod555.github.io/tasklume-saas-landing/
+**Live demo:** https://tasklume-saas-landing.vercel.app
 
 > Tasklume is a fictional brand created for this portfolio project. Company names and testimonials are placeholders.
 
@@ -68,4 +68,4 @@ All text and prices live in `src/data/content.ts`, so you can rebrand the page w
 
 ## Deploy
 
-The site is exported as static files and published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The demo has no server, so the form only simulates sending; in a real project `submitLead` would post to an API route or a service such as Resend. The same code also deploys to Vercel with no changes: the Pages settings switch on only when `GITHUB_PAGES=true`.
+Hosted on Vercel: https://tasklume-saas-landing.vercel.app. The demo has no backend, so the form only simulates sending; in a real project `submitLead` would post to an API route or a service such as Resend.

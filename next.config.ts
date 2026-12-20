@@ -1,15 +1,6 @@
 import type { NextConfig } from "next";
 
-// GITHUB_PAGES=true is set by .github/workflows/deploy.yml: the site is exported as static
-// files and served from https://luckygod555.github.io/tasklume-saas-landing/
-const pages = process.env.GITHUB_PAGES === "true";
-
 const nextConfig: NextConfig = {
-  ...(pages && {
-    output: "export",
-    basePath: "/tasklume-saas-landing",
-    trailingSlash: true,
-  }),
   turbopack: {
     rules: {
       "*.css": {
