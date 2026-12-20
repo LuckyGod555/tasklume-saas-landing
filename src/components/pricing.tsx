@@ -8,8 +8,11 @@ import { Reveal, SectionHeading } from "./reveal";
 
 type Billing = "monthly" | "yearly";
 
+const defaultPlan = plans.find((p) => p.highlighted)?.name ?? plans[0].name;
+
 export function Pricing() {
   const [billing, setBilling] = useState<Billing>("yearly");
+  const [active, setActive] = useState(defaultPlan);
 
   return (
     <section id="pricing" className="py-20 sm:py-28">
@@ -38,23 +41,33 @@ export function Pricing() {
           </div>
         </div>
 
-        <div className="mt-12 grid items-start gap-6 lg:grid-cols-3">
+        {/* The highlight follows the hovered / focused plan and falls back to the recommended one */}
+        <div
+          className="mt-12 grid items-stretch gap-6 lg:grid-cols-3"
+          onMouseLeave={() => setActive(defaultPlan)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActive(defaultPlan);
+          }}
+        >
           {plans.map((p, i) => {
             const price = billing === "monthly" ? p.monthly : p.yearly;
+            const on = active === p.name;
             return (
-              <Reveal key={p.name} delay={i * 0.08}>
+              <Reveal key={p.name} delay={i * 0.08} className="h-full">
                 <article
-                  className={`relative flex h-full flex-col rounded-2xl p-8 ${
-                    p.highlighted
-                      ? "bg-slate-900 text-white shadow-2xl ring-2 ring-brand-500 lg:-mt-4 lg:pb-12 dark:bg-slate-900"
-                      : "ring-1 ring-slate-200 dark:ring-slate-800"
+                  onMouseEnter={() => setActive(p.name)}
+                  onFocus={() => setActive(p.name)}
+                  className={`relative flex h-full flex-col rounded-2xl p-8 transition-all duration-300 ease-out ${
+                    on
+                      ? "bg-slate-900 text-white shadow-2xl shadow-brand-600/20 ring-2 ring-brand-500 lg:-translate-y-3 dark:bg-brand-950 dark:ring-brand-400"
+                      : "bg-white ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-800"
                   }`}
                 >
                   {p.highlighted && (
                     <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-white">Most popular</span>
                   )}
                   <h3 className="text-lg font-semibold">{p.name}</h3>
-                  <p className={`mt-1 text-sm ${p.highlighted ? "text-slate-300" : "text-slate-500 dark:text-slate-400"}`}>{p.description}</p>
+                  <p className={`mt-1 text-sm transition-colors duration-300 ${on ? "text-slate-300" : "text-slate-500 dark:text-slate-400"}`}>{p.description}</p>
                   <div className="mt-6 flex items-baseline gap-1">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <motion.span
@@ -67,22 +80,22 @@ export function Pricing() {
                         ${price}
                       </motion.span>
                     </AnimatePresence>
-                    <span className={p.highlighted ? "text-slate-300" : "text-slate-500"}>/ user / mo</span>
+                    <span className={`transition-colors duration-300 ${on ? "text-slate-300" : "text-slate-500"}`}>/ user / mo</span>
                   </div>
-                  <p className={`mt-1 h-5 text-xs ${p.highlighted ? "text-slate-400" : "text-slate-500"}`}>
+                  <p className={`mt-1 h-5 text-xs transition-colors duration-300 ${on ? "text-slate-400" : "text-slate-500"}`}>
                     {price > 0 && billing === "yearly" ? `Billed yearly ($${price * 12} per user)` : price > 0 ? "Billed monthly" : ""}
                   </p>
                   <ul className="mt-6 flex-1 space-y-3 text-sm">
                     {p.features.map((f) => (
                       <li key={f} className="flex gap-3">
-                        <Check className={`size-5 shrink-0 ${p.highlighted ? "text-brand-400" : "text-brand-600 dark:text-brand-400"}`} /> {f}
+                        <Check className={`size-5 shrink-0 transition-colors duration-300 ${on ? "text-brand-400" : "text-brand-600 dark:text-brand-400"}`} /> {f}
                       </li>
                     ))}
                   </ul>
                   <a
                     href="#contact"
-                    className={`mt-8 rounded-lg px-4 py-3 text-center font-semibold transition ${
-                      p.highlighted
+                    className={`mt-8 rounded-lg px-4 py-3 text-center font-semibold transition-colors duration-300 ${
+                      on
                         ? "bg-brand-500 text-white hover:bg-brand-400"
                         : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700"
                     }`}

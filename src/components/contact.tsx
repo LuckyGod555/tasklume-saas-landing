@@ -64,7 +64,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid overflow-hidden rounded-3xl bg-slate-900 text-white lg:grid-cols-2 dark:ring-1 dark:ring-slate-800">
+        <div className="grid overflow-hidden rounded-3xl bg-slate-900 text-white lg:grid-cols-2 dark:bg-gradient-to-br dark:from-brand-900 dark:to-brand-950 dark:ring-1 dark:ring-brand-900">
           <Reveal className="relative p-8 sm:p-12">
             <div aria-hidden className="absolute -top-24 -left-24 size-72 rounded-full bg-brand-600/40 blur-3xl" />
             <div className="relative">
